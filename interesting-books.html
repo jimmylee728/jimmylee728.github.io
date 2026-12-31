@@ -24,11 +24,25 @@
   body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
                 background:url("pantheon.png") center center / contain no-repeat;
                 opacity:0.16; }
-  .bg-caption{ position:fixed; right:12px; bottom:10px; z-index:1; pointer-events:none;
-               font-size:11px; color:var(--ink); letter-spacing:.02em;
-               background:rgba(255,255,255,0.9); padding:3px 9px; border-radius:6px;
-               border:1px solid rgba(0,0,0,0.08); box-shadow:0 1px 4px rgba(0,0,0,0.08); }
-  @media (max-width:760px){ .bg-caption{ display:none; } }
+  .bg-caption{ position:fixed; right:12px; bottom:10px; z-index:2; cursor:pointer;
+               font-size:12.5px; font-weight:600; color:#000; letter-spacing:.01em;
+               -webkit-font-smoothing:antialiased; font-family:inherit;
+               background:#fff; padding:4px 10px; border-radius:6px;
+               border:1px solid rgba(0,0,0,0.12); box-shadow:0 1px 5px rgba(0,0,0,0.12); }
+  .bg-caption:hover{ border-color:rgba(0,0,0,0.3); box-shadow:0 2px 8px rgba(0,0,0,0.18); }
+  .bg-caption .mag{ color:var(--muted); margin-left:6px; font-weight:400; }
+  /* lightbox */
+  .lightbox{ position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center;
+             background:rgba(20,20,20,0.82); padding:28px; }
+  .lightbox.open{ display:flex; }
+  .lightbox img{ max-width:100%; max-height:100%; width:auto; height:auto; border-radius:6px;
+                 box-shadow:0 10px 40px rgba(0,0,0,0.5); }
+  .lightbox .lb-cap{ position:absolute; left:0; right:0; bottom:16px; text-align:center;
+                     color:#f0f0f0; font-size:13px; letter-spacing:.02em; text-shadow:0 1px 3px rgba(0,0,0,0.6); }
+  .lightbox .lb-close{ position:absolute; top:16px; right:20px; cursor:pointer; border:none; background:none;
+                       color:#fff; font-size:30px; line-height:1; padding:4px 8px; opacity:0.85; }
+  .lightbox .lb-close:hover{ opacity:1; }
+  @media (max-width:760px){ .bg-caption{ right:10px; bottom:10px; font-size:12px; } }
   a{ color:var(--link); text-decoration:none; }
   a:hover{ text-decoration:underline; }
   header{ border-bottom:1px solid var(--rule); }
@@ -113,6 +127,25 @@
   </div>
 
 </main>
-<div class="bg-caption">Background: the Panthéon, Paris — Foucault's pendulum beneath the dome.</div>
+<button type="button" class="bg-caption" id="bgCaption" aria-label="View the background photo full size">Background: the Panthéon, Paris — Foucault's pendulum beneath the dome.<span class="mag">⤢</span></button>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Background photo">
+  <button type="button" class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+  <img src="pantheon.png" alt="Interior of the Panthéon, Paris, with Foucault's pendulum">
+  <div class="lb-cap">The Panthéon, Paris — Foucault's pendulum beneath the dome.</div>
+</div>
+
+<script>
+(function(){
+  var cap = document.getElementById('bgCaption');
+  var lb = document.getElementById('lightbox');
+  function open(){ lb.classList.add('open'); document.body.style.overflow='hidden'; }
+  function close(){ lb.classList.remove('open'); document.body.style.overflow=''; }
+  cap.addEventListener('click', open);
+  document.getElementById('lbClose').addEventListener('click', close);
+  lb.addEventListener('click', function(e){ if(e.target === lb || e.target.classList.contains('lb-cap')){ close(); } });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && lb.classList.contains('open')){ close(); } });
+})();
+</script>
 </body>
 </html>
