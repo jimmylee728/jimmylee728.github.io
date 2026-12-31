@@ -20,6 +20,10 @@
   body{ margin:0; color:var(--ink); background:#fff;
         font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
         font-size:17px; line-height:1.55; }
+  /* faint full-page watermark that doesn't add page height */
+  body::before{ content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+                background:url("pantheon.png") center center / contain no-repeat;
+                opacity:0.06; }
   a{ color:var(--link); text-decoration:none; }
   a:hover{ text-decoration:underline; }
   header{ border-bottom:1px solid var(--rule); }
@@ -40,12 +44,9 @@
   ul.books .author{ color:var(--muted); font-weight:400; }
 
   .bgrid{ display:grid; grid-template-columns:1fr 1fr; gap:24px; }
-  .bcard{ background:#faf9f6; border:1px solid var(--rule); border-radius:8px; padding:20px 24px; }
+  .bcard{ background:rgba(250,249,246,0.82); border:1px solid var(--rule); border-radius:8px; padding:20px 24px; }
   .bcard h2{ margin-top:0; }
-  .bgrid + .bgrid{ margin-top:24px; }
-  .centerfig{ margin:24px auto; text-align:center; }
-  .centerfig img{ max-width:100%; max-height:460px; width:auto; height:auto; border:1px solid var(--rule); border-radius:8px; display:block; margin:0 auto; }
-  @media (max-width:760px){ .bgrid{ grid-template-columns:1fr; gap:18px; } .bgrid + .bgrid{ margin-top:18px; } }
+  @media (max-width:760px){ .bgrid{ grid-template-columns:1fr; gap:18px; } }
 </style>
 </head>
 <body>
@@ -83,13 +84,6 @@
     <li><a href="https://www.goodreads.com/book/show/5724719-the-cassava-transformation">The Cassava Transformation: Africa's Best-Kept Secret</a></li>
   </ul>
     </div>
-  </div>
-
-  <figure class="centerfig">
-    <img src="pantheon.png" alt="Interior of the Panthéon, Paris, with Foucault's pendulum">
-  </figure>
-
-  <div class="bgrid">
     <div class="bcard">
       <h2>History</h2>
   <ul class="books">
